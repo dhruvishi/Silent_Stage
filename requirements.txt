@@ -1,7 +1,0 @@
-fastapi
-uvicorn
-mediapipe
-opencv-python
-torch
-pytest
-python-multipart

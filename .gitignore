@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Model files (downloaded or trained locally)
+backend/models/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Avatar build cache (MakeHuman downloads)
+tools/avatar/.cache/

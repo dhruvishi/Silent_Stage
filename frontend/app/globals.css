@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/*
+ * A quiet, light page: lots of white, warm greys for panels, one accent.
+ * The avatar is the only thing on screen that moves, so the chrome stays calm.
+ */
+:root {
+  --paper: #ffffff;
+  --ink: #141414;
+  --ink-soft: #545250;
+  --ink-faint: #8a8784;
+  --line: #e8e5e1;
+  --panel: #f4f2ee;
+  --panel-deep: #ebe7e1;
+  --accent: #e4572e;
+  --accent-ink: #b8401f;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-panel: var(--panel);
+  --color-panel-deep: var(--panel-deep);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: var(--font-figtree);
+  --font-mono: var(--font-mono-face);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-figtree), "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #fbd9cc;
+}
+
+@utility pill {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40;
+}
+@utility pill-accent {
+  @apply pill bg-accent text-white hover:bg-accent-ink;
+}
+@utility pill-soft {
+  @apply pill bg-panel text-ink hover:bg-panel-deep;
+}
+@utility pill-small {
+  @apply inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1.5 text-sm text-ink shadow-[0_0_0_1px_var(--line)] transition-colors hover:bg-panel focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-40;
+}
+@utility section-title {
+  @apply text-[34px] font-medium leading-tight tracking-[-0.03em] text-ink sm:text-[40px];
+}
+@utility prose-body {
+  @apply text-[17px] leading-[1.65] text-ink-soft sm:text-lg;
+}
+
+/* Range input in the page's accent. */
+input[type="range"] {
+  accent-color: var(--accent);
+}

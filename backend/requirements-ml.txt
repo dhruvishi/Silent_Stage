@@ -1,0 +1,7 @@
+# Machine-learning stages (install on top of requirements.txt)
+-r requirements.txt
+openai-whisper>=20240930   # Stage 1: speech recognition (pulls in PyTorch)
+torch>=2.2                 # Stage 2: Transformer gloss model
+mediapipe>=0.10.20         # Recording signs from video (Tasks API)
+opencv-python>=4.9
+datasets>=2.19             # optional: download ASLG-PC12 for training
